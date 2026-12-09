@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="vi" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      (function () {
+        function isExtensionSource(str) {
+          return (
+            typeof str === 'string' &&
+            (str.indexOf('chrome-extension://') !== -1 ||
+              str.indexOf('moz-extension://') !== -1 ||
+              str.indexOf('safari-extension://') !== -1)
+          );
+        }
+        window.addEventListener(
+          'error',
+          function (event) {
+            var stack = event && event.error && event.error.stack;
+            if (isExtensionSource(event && event.filename) || isExtensionSource(stack)) {
+              event.preventDefault();
+              event.stopImmediatePropagation();
+            }
+          },
+          true
+        );
+        window.addEventListener(
+          'unhandledrejection',
+          function (event) {
+            var reason = event && event.reason;
+            var stack = reason && reason.stack ? String(reason.stack) : String(reason || '');
+            if (isExtensionSource(stack)) {
+              event.preventDefault();
+              event.stopImmediatePropagation();
+            }
+          },
+          true
+        );
+      })();
+    </script>
+    <title>App Tự Recap Manga — Manga Auto-Recap Studio</title>
+    <meta name="description" content="Manga Auto-Recap Studio — Ứng dụng tự động quét đa chương manga/webtoon, kiểm duyệt quảng cáo, viết kịch bản kể chuyện AI, tạo giọng đọc đồng bộ và dựng video chuyển động tối ưu đa GPU từ RTX 3050+ trên Windows 11." />
+    <meta property="og:title" content="App Tự Recap Manga — Manga Auto-Recap Studio" />
+    <meta property="og:description" content="Tự động quét đa chương truyện, lọc ảnh quảng cáo, viết kịch bản AI và xuất video chuyển động tối ưu đa GPU (RTX 3050+, AMD, Intel)." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  </head>
+  <body class="bg-[#0B0E14] text-slate-100 antialiased selection:bg-rose-500/30 selection:text-rose-100">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+

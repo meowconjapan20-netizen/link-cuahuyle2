@@ -1,0 +1,6 @@
+{
+  "name": "App Tự Recap Manga",
+  "description": "Manga Auto-Recap Studio — Ứng dụng tự động quét đa chương manga/webtoon, kiểm duyệt quảng cáo, viết kịch bản kể chuyện AI, tạo giọng đọc đồng bộ và dựng video chuyển động tối ưu GPU RTX 3060 trên Windows 11.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
